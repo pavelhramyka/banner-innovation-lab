@@ -1,0 +1,105 @@
+:root {
+  --ink: #0f1d3a;
+  --ink-2: #172a52;
+  --paper: #f5f7fb;
+  --signal: #ffc83d;
+  --signal-hover: #ffd966;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent; }
+h1, p { margin: 0; }
+
+/* Контейнер: ширина 100%, пропорции 300:250.
+   Все размеры в cqw (300px = 100cqw), поэтому баннер масштабируется целиком. */
+.banner {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  container-type: inline-size;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.banner:focus-visible {
+  outline: 0.67cqw solid var(--signal);
+  outline-offset: -0.67cqw;
+}
+
+/* Слайды */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 8cqw;
+  opacity: 0;
+  animation: 6s ease-in-out infinite both;
+}
+.slide--1 {
+  animation-name: show-first;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--ink-2) 100%);
+}
+.slide--2 {
+  animation-name: show-second;
+  background: var(--ink-2);
+}
+
+/* Цикл 6 с: 3 с слайд 1, 3 с слайд 2, плавный кроссфейд */
+@keyframes show-first  { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes show-second { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Типографика */
+.title {
+  max-width: 80%;
+  font-size: 9.33cqw;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.sub {
+  max-width: 62%;
+  margin-top: 3.33cqw;
+  font-size: 4.67cqw;
+  line-height: 1.35;
+  color: #c4cde3;
+}
+.bars {
+  position: absolute;
+  right: 8cqw;
+  bottom: 8cqw;
+  width: 26cqw;
+  height: 26cqw;
+}
+
+/* CTA */
+.cta {
+  align-self: flex-start;
+  margin-top: 6cqw;
+  padding: 3.2cqw 6cqw;
+  border-radius: 1.33cqw;
+  background: var(--signal);
+  color: var(--ink);
+  font-size: 4.67cqw;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.cta:hover {
+  background: var(--signal-hover);
+  transform: translateY(-0.67cqw);
+  box-shadow: 0 1.67cqw 3.33cqw rgba(0, 0, 0, .35);
+}
+
+/* Без анимации: показываем только первый слайд */
+@media (prefers-reduced-motion: reduce) {
+  .slide { animation: none; }
+  .slide--1 { opacity: 1; }
+  .cta { transition: none; }
+}
